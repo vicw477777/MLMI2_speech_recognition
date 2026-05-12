@@ -1,0 +1,43 @@
+#!/bin/bash
+#SBATCH -J p3_l2_only
+#SBATCH -A MLMI-yw787-SL2-GPU
+#SBATCH -p ampere
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=4
+#SBATCH --time=01:00:00
+#SBATCH --mail-type=NONE
+#SBATCH --output=logs/%x.%j.out
+#SBATCH --error=logs/%x.%j.err
+
+set -euo pipefail
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+
+cd "$SLURM_SUBMIT_DIR"
+mkdir -p logs checkpoints
+
+source /rds/project/rds-xyBFuSj0hm0/MLMI2.M2025/miniconda3/bin/activate
+conda activate mlmi2
+
+export TORCHDYNAMO_DISABLE=1
+
+python -u run.py \
+  --seed 123 \
+  --train_json json/train_fbank.json \
+  --dev_json json/dev_fbank.json \
+  --test_json json/test_fbank.json \
+  --batch_size 4 \
+  --num_layers 2 \
+  --fbank_dims 23 \
+  --model_dims 128 \
+  --concat 1 \
+  --bidirectional 1 \
+  --optim sgd --lr 0.5 \
+  --dropout 0.0 \
+  --gradclip 0.0 \
+  --report_interval 50 \
+  --num_epochs 20 \
+  --vocab vocab_39.txt

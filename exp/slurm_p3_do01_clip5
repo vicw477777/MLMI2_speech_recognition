@@ -1,0 +1,76 @@
+#!/bin/bash
+# MLMI2 (TIMIT CTC) - 3.1.1 Dropout=0.1 + GradClip=5 (Wilkes3 A100)
+
+#SBATCH -J mlmi2_do01c5
+#SBATCH -A MLMI-yw787-SL2-GPU
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH -p ampere
+#SBATCH --time=01:00:00
+#SBATCH --mail-type=NONE
+#SBATCH --cpus-per-task=4
+#SBATCH --output=logs/%x.%j.out
+#SBATCH --error=logs/%x.%j.err
+
+set -e
+
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+
+cd "$SLURM_SUBMIT_DIR"
+mkdir -p logs checkpoints
+
+source /rds/project/rds-xyBFuSj0hm0/MLMI2.M2025/miniconda3/bin/activate
+conda activate mlmi2
+
+SEED=123
+TRAIN_JSON="json/train_fbank.json"
+DEV_JSON="json/dev_fbank.json"
+TEST_JSON="json/test_fbank.json"
+
+BATCH_SIZE=4
+NUM_LAYERS=1
+FBANK_DIMS=23
+MODEL_DIMS=128
+CONCAT=1
+
+OPTIM="sgd"
+LR=0.2
+MOMENTUM=0.0
+WEIGHT_DECAY=0.0
+
+DROPOUT=0.1
+GRADCLIP=5.0
+
+VOCAB="vocab_39.txt"
+REPORT_INTERVAL=50
+NUM_EPOCHS=20
+
+OPTIONS="\
+  --seed ${SEED} \
+  --train_json ${TRAIN_JSON} \
+  --dev_json ${DEV_JSON} \
+  --test_json ${TEST_JSON} \
+  --batch_size ${BATCH_SIZE} \
+  --num_layers ${NUM_LAYERS} \
+  --fbank_dims ${FBANK_DIMS} \
+  --model_dims ${MODEL_DIMS} \
+  --concat ${CONCAT} \
+  --optim ${OPTIM} \
+  --lr ${LR} \
+  --momentum ${MOMENTUM} \
+  --weight_decay ${WEIGHT_DECAY} \
+  --dropout ${DROPOUT} \
+  --gradclip ${GRADCLIP} \
+  --bidirectional 1 \
+  --vocab ${VOCAB} \
+  --report_interval ${REPORT_INTERVAL} \
+  --num_epochs ${NUM_EPOCHS} \
+"
+
+echo "Running on: $(hostname)"
+echo "Time: $(date)"
+echo "Command: python -u run.py ${OPTIONS}"
+python -u run.py ${OPTIONS}

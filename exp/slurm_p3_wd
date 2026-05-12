@@ -1,0 +1,53 @@
+#!/bin/bash
+#SBATCH -J p3_wd1e4
+#SBATCH -A MLMI-yw787-SL2-GPU
+#SBATCH -p ampere
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=4
+#SBATCH --time=01:00:00
+#SBATCH --mail-type=NONE
+#SBATCH --output=logs/%x.%j.out
+#SBATCH --error=logs/%x.%j.err
+
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+
+cd "$SLURM_SUBMIT_DIR"
+mkdir -p logs checkpoints
+
+source /rds/project/rds-xyBFuSj0hm0/MLMI2.M2025/miniconda3/bin/activate
+conda activate mlmi2
+
+SEED=123
+TRAIN_JSON="json/train_fbank.json"
+DEV_JSON="json/dev_fbank.json"
+TEST_JSON="json/test_fbank.json"
+VOCAB="vocab_39.txt"
+
+OPTIONS="\
+  --seed ${SEED} \
+  --train_json ${TRAIN_JSON} \
+  --dev_json ${DEV_JSON} \
+  --test_json ${TEST_JSON} \
+  --vocab ${VOCAB} \
+  --batch_size 4 \
+  --num_layers 1 \
+  --fbank_dims 23 \
+  --model_dims 128 \
+  --concat 1 \
+  --optim sgd \
+  --dropout 0.1 --gradclip 2.0 \
+  --lr 0.5 \
+  --weight_decay 1e-4 \
+  --report_interval 50 \
+  --num_epochs 20 \
+"
+
+echo "Running on: $(hostname)"
+echo "Time: $(date)"
+echo "Command: python -u run.py ${OPTIONS}"
+
+python -u run.py ${OPTIONS}

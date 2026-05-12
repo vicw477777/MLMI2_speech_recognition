@@ -1,0 +1,62 @@
+#!/bin/bash
+#SBATCH -J p3_ln_only
+#SBATCH -A MLMI-yw787-SL2-GPU
+#SBATCH -p ampere
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=4
+#SBATCH --time=01:00:00
+#SBATCH --mail-type=NONE
+#SBATCH --output=logs/%x.%j.out
+#SBATCH --error=logs/%x.%j.err
+
+set -euo pipefail
+. /etc/profile.d/modules.sh
+module purge
+module load rhel8/default-amp
+
+cd "$SLURM_SUBMIT_DIR"
+mkdir -p logs checkpoints
+
+source /rds/project/rds-xyBFuSj0hm0/MLMI2.M2025/miniconda3/bin/activate
+conda activate mlmi2
+
+export TORCHDYNAMO_DISABLE=1
+
+SEED=123
+TRAIN_JSON="json/train_fbank.json"
+DEV_JSON="json/dev_fbank.json"
+TEST_JSON="json/test_fbank.json"
+BATCH_SIZE=4
+NUM_LAYERS=1
+FBANK_DIMS=23
+MODEL_DIMS=128
+CONCAT=1
+LR=0.5
+REPORT_INTERVAL=50
+NUM_EPOCHS=20
+VOCAB="vocab_39.txt"
+
+OPTIONS="\
+  --seed ${SEED} \
+  --train_json ${TRAIN_JSON} \
+  --dev_json ${DEV_JSON} \
+  --test_json ${TEST_JSON} \
+  --batch_size ${BATCH_SIZE} \
+  --num_layers ${NUM_LAYERS} \
+  --fbank_dims ${FBANK_DIMS} \
+  --model_dims ${MODEL_DIMS} \
+  --concat ${CONCAT} \
+  --optim sgd --lr ${LR} \
+  --layer_norm \
+  --report_interval ${REPORT_INTERVAL} \
+  --num_epochs ${NUM_EPOCHS} \
+  --vocab ${VOCAB} \
+"
+
+echo "Running on: $(hostname)"
+echo "Time: $(date)"
+echo "Command: python -u run.py ${OPTIONS}"
+
+python -u run.py ${OPTIONS}

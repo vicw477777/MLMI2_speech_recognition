@@ -1,0 +1,97 @@
+# Generated: 2026-01-12 01:12:00.855930
+
+===== TOP SUBSTITUTIONS =====
+  ah -> ih   : 229
+  ih -> ah   : 165
+   z -> s    : 118
+  ih -> iy   : 114
+  iy -> ih   : 112
+  eh -> ih   : 104
+   s -> z    : 94
+  ih -> eh   : 85
+   m -> n    : 77
+  er -> r    : 71
+  ah -> eh   : 70
+  ih -> er   : 59
+  er -> ih   : 58
+  ae -> eh   : 53
+  eh -> ae   : 53
+   n -> m    : 52
+  uw -> iy   : 45
+  eh -> ah   : 44
+  uw -> ih   : 44
+  ah -> aa   : 43
+   l -> ow   : 40
+   b -> p    : 39
+   r -> er   : 39
+  ng -> n    : 38
+  ay -> aa   : 38
+   d -> t    : 36
+  ey -> iy   : 34
+  aa -> ah   : 34
+  er -> ah   : 34
+  sh -> s    : 32
+
+===== TOP DELETIONS (ref -> <del>) =====
+ sil -> <del> : 367
+   r -> <del> : 205
+   l -> <del> : 159
+  ih -> <del> : 149
+  ah -> <del> : 143
+   n -> <del> : 134
+   y -> <del> : 68
+  aa -> <del> : 66
+   m -> <del> : 62
+   t -> <del> : 61
+  er -> <del> : 61
+  hh -> <del> : 60
+   d -> <del> : 57
+  eh -> <del> : 55
+   v -> <del> : 52
+  dh -> <del> : 45
+  iy -> <del> : 43
+   w -> <del> : 42
+  ae -> <del> : 33
+   b -> <del> : 32
+   k -> <del> : 30
+   f -> <del> : 29
+  dx -> <del> : 25
+   g -> <del> : 23
+  uw -> <del> : 22
+  ng -> <del> : 20
+   p -> <del> : 20
+  ow -> <del> : 18
+  ey -> <del> : 18
+  ay -> <del> : 18
+
+===== TOP INSERTIONS (<ins> -> hyp) =====
+<ins> -> sil  : 199
+<ins> -> ih   : 50
+<ins> -> r    : 49
+<ins> -> ah   : 48
+<ins> -> l    : 46
+<ins> -> n    : 45
+<ins> -> t    : 30
+<ins> -> aa   : 28
+<ins> -> d    : 27
+<ins> -> dh   : 21
+<ins> -> w    : 20
+<ins> -> hh   : 20
+<ins> -> k    : 20
+<ins> -> eh   : 19
+<ins> -> p    : 19
+<ins> -> y    : 17
+<ins> -> m    : 16
+<ins> -> v    : 16
+<ins> -> b    : 14
+<ins> -> ow   : 13
+<ins> -> s    : 12
+<ins> -> er   : 11
+<ins> -> dx   : 10
+<ins> -> ng   : 9
+<ins> -> ae   : 8
+<ins> -> f    : 8
+<ins> -> z    : 6
+<ins> -> ey   : 6
+<ins> -> ay   : 5
+<ins> -> iy   : 4
