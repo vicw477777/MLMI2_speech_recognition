@@ -1,7 +1,5 @@
 # TIMIT Speech Recognition Using CTC
 
-## MLMI2 Report Screenshots
-
 ![MLMI2 report page 3](docs/readme/mlmi2-report-page-03.png)
 
 ![MLMI2 report page 4](docs/readme/mlmi2-report-page-04.png)
